@@ -1,0 +1,170 @@
+[
+    {
+        "merged": "com.hisham.yourchatapp2.app-merged_res-42:/drawable_bg_message_sent_signature.xml.flat",
+        "source": "com.hisham.yourchatapp2.app-main-43:/drawable/bg_message_sent_signature.xml"
+    },
+    {
+        "merged": "com.hisham.yourchatapp2.app-merged_res-42:/mipmap-xxxhdpi_ic_launcher.webp.flat",
+        "source": "com.hisham.yourchatapp2.app-main-43:/mipmap-xxxhdpi/ic_launcher.webp"
+    },
+    {
+        "merged": "com.hisham.yourchatapp2.app-merged_res-42:/drawable_edit_text_bg_dark.xml.flat",
+        "source": "com.hisham.yourchatapp2.app-main-43:/drawable/edit_text_bg_dark.xml"
+    },
+    {
+        "merged": "com.hisham.yourchatapp2.app-merged_res-42:/layout_activity_settings.xml.flat",
+        "source": "com.hisham.yourchatapp2.app-main-43:/layout/activity_settings.xml"
+    },
+    {
+        "merged": "com.hisham.yourchatapp2.app-merged_res-42:/layout_dialog_audio_player.xml.flat",
+        "source": "com.hisham.yourchatapp2.app-main-43:/layout/dialog_audio_player.xml"
+    },
+    {
+        "merged": "com.hisham.yourchatapp2.app-merged_res-42:/drawable_bg_message_received_signature.xml.flat",
+        "source": "com.hisham.yourchatapp2.app-main-43:/drawable/bg_message_received_signature.xml"
+    },
+    {
+        "merged": "com.hisham.yourchatapp2.app-merged_res-42:/drawable_ic_send.xml.flat",
+        "source": "com.hisham.yourchatapp2.app-main-43:/drawable/ic_send.xml"
+    },
+    {
+        "merged": "com.hisham.yourchatapp2.app-merged_res-42:/layout_activity_register.xml.flat",
+        "source": "com.hisham.yourchatapp2.app-main-43:/layout/activity_register.xml"
+    },
+    {
+        "merged": "com.hisham.yourchatapp2.app-merged_res-42:/drawable_avatar_default.xml.flat",
+        "source": "com.hisham.yourchatapp2.app-main-43:/drawable/avatar_default.xml"
+    },
+    {
+        "merged": "com.hisham.yourchatapp2.app-merged_res-42:/mipmap-hdpi_ic_launcher.webp.flat",
+        "source": "com.hisham.yourchatapp2.app-main-43:/mipmap-hdpi/ic_launcher.webp"
+    },
+    {
+        "merged": "com.hisham.yourchatapp2.app-merged_res-42:/mipmap-xxxhdpi_ic_launcher_foreground.webp.flat",
+        "source": "com.hisham.yourchatapp2.app-main-43:/mipmap-xxxhdpi/ic_launcher_foreground.webp"
+    },
+    {
+        "merged": "com.hisham.yourchatapp2.app-merged_res-42:/layout_activity_chat.xml.flat",
+        "source": "com.hisham.yourchatapp2.app-main-43:/layout/activity_chat.xml"
+    },
+    {
+        "merged": "com.hisham.yourchatapp2.app-merged_res-42:/layout_dialog_video_player.xml.flat",
+        "source": "com.hisham.yourchatapp2.app-main-43:/layout/dialog_video_player.xml"
+    },
+    {
+        "merged": "com.hisham.yourchatapp2.app-merged_res-42:/mipmap-mdpi_ic_launcher_round.webp.flat",
+        "source": "com.hisham.yourchatapp2.app-main-43:/mipmap-mdpi/ic_launcher_round.webp"
+    },
+    {
+        "merged": "com.hisham.yourchatapp2.app-merged_res-42:/layout_activity_user_profile.xml.flat",
+        "source": "com.hisham.yourchatapp2.app-main-43:/layout/activity_user_profile.xml"
+    },
+    {
+        "merged": "com.hisham.yourchatapp2.app-merged_res-42:/mipmap-anydpi-v26_ic_launcher_round.xml.flat",
+        "source": "com.hisham.yourchatapp2.app-main-43:/mipmap-anydpi-v26/ic_launcher_round.xml"
+    },
+    {
+        "merged": "com.hisham.yourchatapp2.app-merged_res-42:/layout_activity_login.xml.flat",
+        "source": "com.hisham.yourchatapp2.app-main-43:/layout/activity_login.xml"
+    },
+    {
+        "merged": "com.hisham.yourchatapp2.app-merged_res-42:/mipmap-xxhdpi_ic_launcher.webp.flat",
+        "source": "com.hisham.yourchatapp2.app-main-43:/mipmap-xxhdpi/ic_launcher.webp"
+    },
+    {
+        "merged": "com.hisham.yourchatapp2.app-merged_res-42:/drawable_ic_copy.xml.flat",
+        "source": "com.hisham.yourchatapp2.app-main-43:/drawable/ic_copy.xml"
+    },
+    {
+        "merged": "com.hisham.yourchatapp2.app-merged_res-42:/layout_activity_users.xml.flat",
+        "source": "com.hisham.yourchatapp2.app-main-43:/layout/activity_users.xml"
+    },
+    {
+        "merged": "com.hisham.yourchatapp2.app-merged_res-42:/drawable_ic_launcher_foreground.xml.flat",
+        "source": "com.hisham.yourchatapp2.app-main-43:/drawable/ic_launcher_foreground.xml"
+    },
+    {
+        "merged": "com.hisham.yourchatapp2.app-merged_res-42:/anim_slide_in_right.xml.flat",
+        "source": "com.hisham.yourchatapp2.app-main-43:/anim/slide_in_right.xml"
+    },
+    {
+        "merged": "com.hisham.yourchatapp2.app-merged_res-42:/mipmap-hdpi_ic_launcher_foreground.webp.flat",
+        "source": "com.hisham.yourchatapp2.app-main-43:/mipmap-hdpi/ic_launcher_foreground.webp"
+    },
+    {
+        "merged": "com.hisham.yourchatapp2.app-merged_res-42:/mipmap-xhdpi_ic_launcher.webp.flat",
+        "source": "com.hisham.yourchatapp2.app-main-43:/mipmap-xhdpi/ic_launcher.webp"
+    },
+    {
+        "merged": "com.hisham.yourchatapp2.app-merged_res-42:/drawable_bg_audio_signature.xml.flat",
+        "source": "com.hisham.yourchatapp2.app-main-43:/drawable/bg_audio_signature.xml"
+    },
+    {
+        "merged": "com.hisham.yourchatapp2.app-merged_res-42:/menu_menu_chat.xml.flat",
+        "source": "com.hisham.yourchatapp2.app-main-43:/menu/menu_chat.xml"
+    },
+    {
+        "merged": "com.hisham.yourchatapp2.app-merged_res-42:/mipmap-hdpi_ic_launcher_round.webp.flat",
+        "source": "com.hisham.yourchatapp2.app-main-43:/mipmap-hdpi/ic_launcher_round.webp"
+    },
+    {
+        "merged": "com.hisham.yourchatapp2.app-merged_res-42:/mipmap-mdpi_ic_launcher_foreground.webp.flat",
+        "source": "com.hisham.yourchatapp2.app-main-43:/mipmap-mdpi/ic_launcher_foreground.webp"
+    },
+    {
+        "merged": "com.hisham.yourchatapp2.app-merged_res-42:/layout_item_message.xml.flat",
+        "source": "com.hisham.yourchatapp2.app-main-43:/layout/item_message.xml"
+    },
+    {
+        "merged": "com.hisham.yourchatapp2.app-merged_res-42:/mipmap-xhdpi_ic_launcher_foreground.webp.flat",
+        "source": "com.hisham.yourchatapp2.app-main-43:/mipmap-xhdpi/ic_launcher_foreground.webp"
+    },
+    {
+        "merged": "com.hisham.yourchatapp2.app-merged_res-42:/drawable_edit_text_bg.xml.flat",
+        "source": "com.hisham.yourchatapp2.app-main-43:/drawable/edit_text_bg.xml"
+    },
+    {
+        "merged": "com.hisham.yourchatapp2.app-merged_res-42:/mipmap-xhdpi_ic_launcher_round.webp.flat",
+        "source": "com.hisham.yourchatapp2.app-main-43:/mipmap-xhdpi/ic_launcher_round.webp"
+    },
+    {
+        "merged": "com.hisham.yourchatapp2.app-merged_res-42:/mipmap-xxxhdpi_ic_launcher_round.webp.flat",
+        "source": "com.hisham.yourchatapp2.app-main-43:/mipmap-xxxhdpi/ic_launcher_round.webp"
+    },
+    {
+        "merged": "com.hisham.yourchatapp2.app-merged_res-42:/drawable_ic_launcher_background.xml.flat",
+        "source": "com.hisham.yourchatapp2.app-main-43:/drawable/ic_launcher_background.xml"
+    },
+    {
+        "merged": "com.hisham.yourchatapp2.app-merged_res-42:/anim_slide_out_left.xml.flat",
+        "source": "com.hisham.yourchatapp2.app-main-43:/anim/slide_out_left.xml"
+    },
+    {
+        "merged": "com.hisham.yourchatapp2.app-merged_res-42:/mipmap-mdpi_ic_launcher.webp.flat",
+        "source": "com.hisham.yourchatapp2.app-main-43:/mipmap-mdpi/ic_launcher.webp"
+    },
+    {
+        "merged": "com.hisham.yourchatapp2.app-merged_res-42:/layout_item_user.xml.flat",
+        "source": "com.hisham.yourchatapp2.app-main-43:/layout/item_user.xml"
+    },
+    {
+        "merged": "com.hisham.yourchatapp2.app-merged_res-42:/drawable_ic_back.xml.flat",
+        "source": "com.hisham.yourchatapp2.app-main-43:/drawable/ic_back.xml"
+    },
+    {
+        "merged": "com.hisham.yourchatapp2.app-merged_res-42:/menu_users_menu.xml.flat",
+        "source": "com.hisham.yourchatapp2.app-main-43:/menu/users_menu.xml"
+    },
+    {
+        "merged": "com.hisham.yourchatapp2.app-merged_res-42:/mipmap-xxhdpi_ic_launcher_round.webp.flat",
+        "source": "com.hisham.yourchatapp2.app-main-43:/mipmap-xxhdpi/ic_launcher_round.webp"
+    },
+    {
+        "merged": "com.hisham.yourchatapp2.app-merged_res-42:/mipmap-xxhdpi_ic_launcher_foreground.webp.flat",
+        "source": "com.hisham.yourchatapp2.app-main-43:/mipmap-xxhdpi/ic_launcher_foreground.webp"
+    },
+    {
+        "merged": "com.hisham.yourchatapp2.app-merged_res-42:/mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "com.hisham.yourchatapp2.app-main-43:/mipmap-anydpi-v26/ic_launcher.xml"
+    }
+]

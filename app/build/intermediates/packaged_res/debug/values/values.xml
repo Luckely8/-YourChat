@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="accent_cyan">#00BCD4</color>
+    <color name="accent_gold">#F5B042</color>
+    <color name="accent_purple">#9B59B6</color>
+    <color name="crystal_shadow">#006064</color>
+    <color name="hint_dark">#B0B0B0</color>
+    <color name="hint_light">#888888</color>
+    <color name="ic_launcher_background">#9B59B6</color>
+    <color name="logout_fab">#555555</color>
+    <color name="parchment_accent">#7C3AED</color>
+    <color name="parchment_bg">#FDF6E3</color>
+    <color name="parchment_surface">#FFFFFF</color>
+    <color name="primary_dark">#1A1A2E</color>
+    <color name="primary_light">#FDF6E3</color>
+    <color name="sanctum_accent">#A855F7</color>
+    <color name="sanctum_bg">#0F0B1A</color>
+    <color name="surface_dark">#16213E</color>
+    <color name="surface_light">#FFFFFF</color>
+    <color name="text_dark">#E2DDF5</color>
+    <color name="text_light">#1A1A1A</color>
+    <string name="about_title">ℹ️ About</string>
+    <string name="app_description">Modern chat app with AI theme support</string>
+    <string name="app_icon_description">App Icon</string>
+    <string name="app_name">Your Chat App</string>
+    <string name="app_theme">App Theme</string>
+    <string name="app_version">Chat App v1.0.0</string>
+    <string name="audio_file_not_found">Audio file not found</string>
+    <string name="audio_upload_failed">Audio upload failed</string>
+    <string name="bio_updated">Bio updated</string>
+    <string name="call_coming_soon">Voice calls coming soon…</string>
+    <string name="cancel">Cancel</string>
+    <string name="cancel_button">Cancel</string>
+    <string name="cannot_play_audio">Cannot play audio file</string>
+    <string name="chapter_format">— Chapter · %1$s —</string>
+    <string name="choose_a_quote">Choose a quote</string>
+    <string name="choose_your_guiding_quote">Choose your guiding quote</string>
+    <string name="copy_profile">Copy Profile</string>
+    <string name="delete_button">Delete</string>
+    <string name="delete_message_confirm">Are you sure you want to delete this message?</string>
+    <string name="delete_message_title">Delete message</string>
+    <string name="designed_by">Designed by</string>
+    <string name="designer_signature">⚜️ Hisham Asaad ⚜️</string>
+    <string name="designer_signature_full">⚜️ Signature Design by Hisham Asaad ⚜️</string>
+    <string name="download_failed_format">Download failed: %1$s</string>
+    <string name="downloading_video">Downloading video…</string>
+    <string name="email_hint">Email</string>
+    <string name="enter_parchment">Enter Parchment</string>
+    <string name="enter_sanctum">Enter Sanctum</string>
+    <string name="entering">Entering…</string>
+    <string name="entering_parchment">Entering Parchment…</string>
+    <string name="entering_sanctum">Entering Sanctum…</string>
+    <string name="error_playing_audio">Error playing audio</string>
+    <string name="error_playing_recording">Error playing recording: %s</string>
+    <string name="error_start_recording">Error starting recording: %s</string>
+    <string name="error_stop_recording">Error stopping recording: %s</string>
+    <string name="failed_get_audio">Failed to get audio file</string>
+    <string name="failed_load_messages">Failed to load messages</string>
+    <string name="failed_to_load_user_data">Failed to load user data</string>
+    <string name="failed_to_save_quote">Failed to save quote</string>
+    <string name="failed_to_update_bio">Failed to update bio</string>
+    <string name="fill_all_fields">Please fill all fields</string>
+    <string name="firebase_connected">✓ Firebase connected!</string>
+    <string name="firebase_database_url" translatable="false">https://yourchatapp-6ea16-default-rtdb.europe-west1.firebasedatabase.app</string>
+    <string name="firebase_failed">✗ Firebase connection failed</string>
+    <string name="gcm_defaultSenderId" translatable="false">671935031083</string>
+    <string name="google_api_key" translatable="false">AIzaSyDwWBCV2hTT9HUR1wzW8TjCvH3wuR40sTI</string>
+    <string name="google_app_id" translatable="false">1:671935031083:android:b4b2edc5b74c964e02c76e</string>
+    <string name="google_crash_reporting_api_key" translatable="false">AIzaSyDwWBCV2hTT9HUR1wzW8TjCvH3wuR40sTI</string>
+    <string name="google_storage_bucket" translatable="false">yourchatapp-6ea16.firebasestorage.app</string>
+    <string name="hands_free_description">When enabled, you can:\n• Control the app with your voice\n• Hear messages read aloud\n• Use hands-free while driving\n• Customize speech speed</string>
+    <string name="image_message">📷 Image</string>
+    <string name="is_typing">%s is typing…</string>
+    <string name="key_missing_error">Cannot delete: key missing</string>
+    <string name="last_seen_format">Last seen: %1$s</string>
+    <string name="laws_title">The Laws of the Sanctum</string>
+    <string name="login_button">Login</string>
+    <string name="login_failed">Login failed</string>
+    <string name="login_link">Already have an account? Login</string>
+    <string name="login_success">Login successful</string>
+    <string name="login_title">Login</string>
+    <string name="logout">Logout</string>
+    <string name="logout_success">Logout successful</string>
+    <string name="menu_refresh">Refresh</string>
+    <string name="menu_settings">Settings</string>
+    <string name="menu_test_firebase">Test Firebase</string>
+    <string name="my_profile">My Profile</string>
+    <string name="name_hint">Full Name</string>
+    <string name="no_quote_chosen">No quote chosen yet</string>
+    <string name="no_recording">No recording to send</string>
+    <string name="no_recording_play">No recording to play</string>
+    <string name="no_users_found">No other users found</string>
+    <string name="offline">○ Offline</string>
+    <string name="online">● Online</string>
+    <string name="option_delete">🗑 Delete</string>
+    <string name="option_edit_red_pen">✎ Edit (Red Pen)</string>
+    <string name="option_pin_choice">⚜️ Pin as Editor\'s Choice</string>
+    <string name="parchment_awaits">The Parchment awaits</string>
+    <string name="password_hint">Password</string>
+    <string name="password_min_hint">Password (min 6 characters)</string>
+    <string name="password_too_short">Password must be at least 6 characters</string>
+    <string name="pause">Pause</string>
+    <string name="pinned_banner_format">⚜️ Editor\'s Choice: %1$s</string>
+    <string name="pinned_banner_media">Media message</string>
+    <string name="play">Play</string>
+    <string name="playing">Playing…</string>
+    <string name="preview_auto">🤖 Auto: Dark 7PM-7AM, Light 7AM-7PM</string>
+    <string name="preview_dark">🌙 Dark: Purple background with neon cyan</string>
+    <string name="preview_light">☀️ Light: White background with blue</string>
+    <string name="preview_title">🎨 Theme Preview</string>
+    <string name="profile_copied">Profile copied to clipboard</string>
+    <string name="profile_load_failed">Failed to load profile</string>
+    <string name="project_id" translatable="false">yourchatapp-6ea16</string>
+    <string name="quote_saved">Quote saved</string>
+    <string name="read_audio_failed">Could not read audio</string>
+    <string name="read_image_failed">Could not read image</string>
+    <string name="read_video_failed">Could not read video</string>
+    <string name="ready_to_record">Ready to record</string>
+    <string name="record">🎤 Record</string>
+    <string name="record_failed">Failed to start recording</string>
+    <string name="record_start_toast">Recording... tap mic to stop</string>
+    <string name="record_stop_failed">Failed to stop recording</string>
+    <string name="recording_failed">Failed to save recording</string>
+    <string name="recording_saved">Recording saved successfully</string>
+    <string name="recording_saved_tap_send">Recording saved! Tap to send</string>
+    <string name="recording_tap_stop">Recording… Tap to stop</string>
+    <string name="red_pen_message">Revise this line. The old text stays as a struck-through revision.</string>
+    <string name="red_pen_save">Save Revision</string>
+    <string name="red_pen_title">✎ Editor\'s Red Pen</string>
+    <string name="refresh_user_list">Refreshing user list…</string>
+    <string name="register_button">Sign Up</string>
+    <string name="register_failed">Registration failed</string>
+    <string name="register_link">Don\'t have an account? Sign up</string>
+    <string name="register_success">Registration successful</string>
+    <string name="register_title">Create Account</string>
+    <string name="report_user_message">Are you sure you want to report %1$s for abusive or inappropriate content?</string>
+    <string name="report_user_thanks">User reported. Thank you.</string>
+    <string name="report_user_title">Report User</string>
+    <string name="revision_prefix">✎ %1$s</string>
+    <string name="sanctum_quote">"Wisdom begins in wonder." – Socrates</string>
+    <string name="sanctum_subtitle">The Crystal Sanctum</string>
+    <string name="sanctum_title">⚜️ THE SANCTUM ⚜️</string>
+    <string name="save">Save</string>
+    <string name="search">Search</string>
+    <string name="send">Send</string>
+    <string name="send_message">Send Message</string>
+    <string name="signature_design">Hisham Asaad · Signature Design</string>
+    <string name="speech_rate">Speech Rate</string>
+    <string name="spoken_passage">❝ Spoken passage</string>
+    <string name="start_recording_failed">Failed to start recording</string>
+    <string name="stop">Stop</string>
+    <string name="stop_button">Stop</string>
+    <string name="stop_recording">⏹️ Stop Recording</string>
+    <string name="tap_microphone_to_record">Tap the microphone to start recording</string>
+    <string name="tap_to_add_bio">Tap to add a bio…</string>
+    <string name="test_voice">Test Voice</string>
+    <string name="the_parchment">The Parchment</string>
+    <string name="theme_auto">🌙☀️ Auto Switch (Dark at night, Light during day)</string>
+    <string name="theme_changed">Theme changed! Restarting app…</string>
+    <string name="theme_dark">🌙 Dark Mode (Purple &amp; Cyan)</string>
+    <string name="theme_light">☀️ Light Mode (Blue &amp; Green)</string>
+    <string name="theme_system">🔄 Use System Settings</string>
+    <string name="title_settings">Settings</string>
+    <string name="title_users">Users</string>
+    <string name="type_a_message">Type a message…</string>
+    <string name="upload_failed">Upload failed</string>
+    <string name="user_blocked">%1$s has been blocked.</string>
+    <string name="video_call">Video Call</string>
+    <string name="video_coming_soon">Video calls coming soon…</string>
+    <string name="video_error_format">Video error: %1$d / %2$d</string>
+    <string name="video_upload_failed">Video upload failed</string>
+    <string name="voice_call">Voice Call</string>
+    <string name="voice_commands">Voice Commands</string>
+    <string name="voice_first_mode">🎤 Voice-First Mode</string>
+    <string name="voice_first_mode_off">Voice-First Mode disabled</string>
+    <string name="voice_first_mode_on">Voice-First Mode enabled. You can now control the app hands-free.</string>
+    <string name="voice_guidance">Voice Guidance</string>
+    <string name="voice_message">🎤 Voice message</string>
+    <string name="welcome_sanctum">Welcome to The Sanctum</string>
+    <string name="write_your_editor_mark">Write your Editor’s Mark…</string>
+    <string name="your_bio_editor_mark">Your Bio (Editor’s Mark)</string>
+    <style name="SanctumTheme" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+        <item name="colorPrimary">@color/accent_cyan</item>
+        <item name="colorPrimaryVariant">@color/primary_dark</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorSecondary">@color/accent_gold</item>
+        <item name="colorOnSecondary">@android:color/black</item>
+        <item name="android:windowBackground">@color/sanctum_bg</item>
+        <item name="android:colorBackground">@color/sanctum_bg</item>
+        <item name="colorSurface">@color/surface_dark</item>
+
+        <item name="android:textColorPrimary">#F5F5F5</item>
+        <item name="android:textColorSecondary">#B0B0B0</item>
+        <item name="android:textColorHint">#888888</item>
+
+        <item name="materialThemeOverlay">@style/ThemeOverlay.Sanctum</item>
+    </style>
+    <style name="Theme.YourChatApp" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+        <item name="colorPrimary">@color/accent_purple</item>
+        <item name="colorPrimaryVariant">@color/primary_dark</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorSecondary">@color/accent_cyan</item>
+        <item name="colorOnSecondary">@android:color/black</item>
+        <item name="android:windowBackground">@color/parchment_bg</item>
+        <item name="android:colorBackground">@color/parchment_bg</item>
+        <item name="colorSurface">@color/surface_light</item>
+
+        <item name="android:textColorPrimary">#1A1A1A</item>
+        <item name="android:textColorSecondary">#555555</item>
+        <item name="android:textColorHint">#888888</item>
+
+        <item name="materialThemeOverlay">@style/ThemeOverlay.YourChatApp</item>
+    </style>
+    <style name="ThemeOverlay.Sanctum" parent="">
+        <item name="colorPrimary">@color/accent_cyan</item>
+        <item name="colorPrimaryVariant">@color/primary_dark</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorSecondary">@color/accent_gold</item>
+        <item name="colorOnSecondary">@android:color/black</item>
+    </style>
+    <style name="ThemeOverlay.YourChatApp" parent="">
+        <item name="colorPrimary">@color/accent_purple</item>
+        <item name="colorPrimaryVariant">@color/primary_dark</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorSecondary">@color/accent_cyan</item>
+        <item name="colorOnSecondary">@android:color/black</item>
+    </style>
+</resources>

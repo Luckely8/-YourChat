@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="firebase_database_url" translatable="false">https://yourchatapp-6ea16-default-rtdb.europe-west1.firebasedatabase.app</string>
+    <string name="gcm_defaultSenderId" translatable="false">671935031083</string>
+    <string name="google_api_key" translatable="false">AIzaSyDwWBCV2hTT9HUR1wzW8TjCvH3wuR40sTI</string>
+    <string name="google_app_id" translatable="false">1:671935031083:android:b4b2edc5b74c964e02c76e</string>
+    <string name="google_crash_reporting_api_key" translatable="false">AIzaSyDwWBCV2hTT9HUR1wzW8TjCvH3wuR40sTI</string>
+    <string name="google_storage_bucket" translatable="false">yourchatapp-6ea16.firebasestorage.app</string>
+    <string name="project_id" translatable="false">yourchatapp-6ea16</string>
+</resources>

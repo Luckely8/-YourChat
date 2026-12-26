@@ -1,0 +1,149 @@
+package com.hisham.yourchatapp2
+
+import android.content.Intent
+import android.os.Bundle
+import android.view.Menu
+import android.view.MenuItem
+import android.view.View
+import android.widget.TextView
+import android.widget.Toast
+import androidx.appcompat.widget.Toolbar
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.database.*
+import com.hisham.yourchatapp2.models.User
+
+class UsersActivity : BaseActivity() {
+
+    private lateinit var recyclerView: RecyclerView
+    private lateinit var tvEmptyState: TextView
+    private lateinit var userAdapter: UserAdapter
+    private lateinit var userList: MutableList<User>
+
+    private lateinit var auth: FirebaseAuth
+    private lateinit var database: DatabaseReference
+    private var currentUserUid: String = ""
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_users)
+
+        val toolbar = findViewById<Toolbar>(R.id.toolbar)
+        setSupportActionBar(toolbar)
+
+        initViews()
+        initFirebase()
+        applyToolbarColor()
+        loadUsers()
+    }
+
+    override fun onCreateOptionsMenu(menu: Menu): Boolean {
+        menuInflater.inflate(R.menu.users_menu, menu)
+        return true
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        return when (item.itemId) {
+            R.id.action_profile -> { openMyProfile(); true }
+            R.id.action_laws -> { startActivity(Intent(this, LawsActivity::class.java)); true }
+            R.id.action_logout -> { logout(); true }
+            else -> super.onOptionsItemSelected(item)
+        }
+    }
+
+    private fun openMyProfile() {
+        val uid = auth.currentUser?.uid ?: ""
+        if (uid.isEmpty()) return
+        database.child("users").child(uid).get()
+            .addOnSuccessListener { snap ->
+                val name = snap.child("name").getValue(String::class.java) ?: ""
+                val email = snap.child("email").getValue(String::class.java) ?: ""
+                val intent = Intent(this, UserProfileActivity::class.java).apply {
+                    putExtra("user_uid", uid)
+                    putExtra("user_name", name)
+                    putExtra("user_email", email)
+                }
+                startActivity(intent)
+            }
+            .addOnFailureListener {
+                Toast.makeText(this, R.string.profile_load_failed, Toast.LENGTH_SHORT).show()
+            }
+    }
+
+    private fun logout() {
+        auth.signOut()
+        val intent = Intent(this, LoginActivity::class.java)
+        intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+        startActivity(intent)
+        finish()
+    }
+
+    private fun initViews() {
+        recyclerView = findViewById(R.id.recyclerView)
+        tvEmptyState = findViewById(R.id.tvEmptyState)
+
+        recyclerView.layoutManager = LinearLayoutManager(this)
+        userList = mutableListOf()
+        userAdapter = UserAdapter(userList) { user -> openChat(user) }
+        recyclerView.adapter = userAdapter
+    }
+
+    private fun initFirebase() {
+        auth = FirebaseAuth.getInstance()
+        database = FirebaseDatabase.getInstance(
+            "https://yourchatapp-6ea16-default-rtdb.europe-west1.firebasedatabase.app"
+        ).reference
+        currentUserUid = auth.currentUser?.uid ?: ""
+    }
+
+    private fun applyToolbarColor() {
+        val prefs = getSharedPreferences(Constants.PREF_NAME, MODE_PRIVATE)
+        val themeMode = prefs.getInt(Constants.KEY_THEME, Constants.THEME_LIGHT)
+        val isSanctum = themeMode == Constants.THEME_SANCTUM
+        val toolbar = findViewById<Toolbar>(R.id.toolbar)
+        val toolbarColor = if (isSanctum) getColor(R.color.accent_cyan) else getColor(R.color.accent_purple)
+        toolbar.setBackgroundColor(toolbarColor)
+
+        toolbar.popupTheme = if (isSanctum) {
+            androidx.appcompat.R.style.ThemeOverlay_AppCompat_Dark
+        } else {
+            androidx.appcompat.R.style.ThemeOverlay_AppCompat_Light
+        }
+    }
+
+    private fun loadUsers() {
+        database.child("users").addValueEventListener(object : ValueEventListener {
+            override fun onDataChange(snapshot: DataSnapshot) {
+                val newUsers = mutableListOf<User>()
+                for (userSnapshot in snapshot.children) {
+                    val user = userSnapshot.getValue(User::class.java)
+                    if (user != null) {
+                        val uidFromKey = userSnapshot.key ?: ""
+                        val fixedUser = user.copy(uid = uidFromKey)
+                        if (fixedUser.uid != currentUserUid) newUsers.add(fixedUser)
+                    }
+                }
+                userAdapter.updateUsers(newUsers)
+                if (newUsers.isEmpty()) {
+                    recyclerView.visibility = View.GONE
+                    tvEmptyState.visibility = View.VISIBLE
+                } else {
+                    recyclerView.visibility = View.VISIBLE
+                    tvEmptyState.visibility = View.GONE
+                }
+            }
+            override fun onCancelled(error: DatabaseError) {
+                Toast.makeText(this@UsersActivity, "Failed: ${error.message}", Toast.LENGTH_LONG).show()
+            }
+        })
+    }
+
+    private fun openChat(user: User) {
+        val intent = Intent(this, ChatActivity::class.java)
+        intent.putExtra("user_name", user.name)
+        intent.putExtra("user_email", user.email)
+        intent.putExtra("user_uid", user.uid)
+        startActivity(intent)
+    }
+}

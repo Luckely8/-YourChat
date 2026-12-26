@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Signature Palette by Hisham Asaad -->
+    <color name="primary_dark">#1A1A2E</color>
+    <color name="primary_light">#FDF6E3</color>
+    <color name="accent_purple">#9B59B6</color>
+    <color name="accent_cyan">#00BCD4</color>
+    <color name="accent_gold">#F5B042</color>
+    <color name="surface_dark">#16213E</color>
+    <color name="surface_light">#FFFFFF</color>
+    <color name="text_dark">#E2DDF5</color>
+    <color name="text_light">#1A1A1A</color>
+    <color name="hint_dark">#B0B0B0</color>
+    <color name="hint_light">#888888</color>
+    <color name="parchment_bg">#FDF6E3</color>
+    <color name="parchment_surface">#FFFFFF</color>
+    <color name="parchment_accent">#7C3AED</color>
+    <color name="crystal_shadow">#006064</color>
+    <color name="sanctum_bg">#0F0B1A</color>
+    <color name="sanctum_accent">#A855F7</color>
+    <color name="logout_fab">#555555</color>
+    <color name="ic_launcher_background">#9B59B6</color>
+</resources>
