@@ -7,6 +7,21 @@
 /captures
 .externalNativeBuild
 .cxx
+app/build
+
+# Release artifacts
+app/release/
+*.apk
+*.aab
+
+# Secrets — never commit
 *.jks
 *.keystore
-app/build
+**/yourchatapp-*-firebase-adminsdk-*.json
+
+# Local tooling
+/firebase-cli/
+no-keepalive.cjs
+
+# Embedded repo
+/temp_repo/
