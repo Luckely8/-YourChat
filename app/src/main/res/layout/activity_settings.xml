@@ -13,6 +13,17 @@
         android:text="@string/title_settings"
         android:textSize="24sp"
         android:textColor="?android:attr/textColorPrimary"
-        android:layout_marginBottom="16dp"/>
+        android:layout_marginBottom="16dp" />
+
+    <!-- Keep your existing theme/other setting views here -->
+
+    <Button
+        android:id="@+id/btnDeleteAccount"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="32dp"
+        android:text="Delete my account"
+        android:textColor="#FFFFFF"
+        android:backgroundTint="#D32F2F" />
 
 </LinearLayout>

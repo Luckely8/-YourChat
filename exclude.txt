@@ -1,0 +1,11 @@
+.git
+.git_backup
+temp_repo
+build
+.gradle
+.idea
+*.jks
+*.keystore
+app-release.aab
+app\release
+local.properties

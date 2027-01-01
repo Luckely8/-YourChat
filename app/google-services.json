@@ -8,7 +8,7 @@
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:671935031083:android:b4b2edc5b74c964e02c76e",
+        "mobilesdk_app_id": "1:671935031083:android:5deef63f5538143502c76e",
         "android_client_info": {
           "package_name": "com.hisham.yourchatapp2"
         }
@@ -16,7 +16,7 @@
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyDwWBCV2hTT9HUR1wzW8TjCvH3wuR40sTI"
+          "current_key": "AIzaSyDnf8MbZc1iK7GRxL0GlwBouAEGwHiqwK0"
         }
       ],
       "services": {

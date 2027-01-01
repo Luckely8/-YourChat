@@ -47,14 +47,62 @@ class RegisterActivity : BaseActivity() {
             auth.createUserWithEmailAndPassword(email, password)
                 .addOnCompleteListener(this) { task ->
                     if (task.isSuccessful) {
-                        val uid = task.result.user?.uid ?: return@addOnCompleteListener
-                        val user = User(uid, name, email)
-                        database.reference.child("users").child(uid).setValue(user)
-                        Toast.makeText(this, "Registration successful", Toast.LENGTH_SHORT).show()
-                        startActivity(Intent(this, LoginActivity::class.java))
-                        finish()
+                        val firebaseUser = task.result?.user
+                        if (firebaseUser == null) {
+                            Toast.makeText(this, "Registration failed: no user", Toast.LENGTH_SHORT).show()
+                            return@addOnCompleteListener
+                        }
+
+                        // Force refresh so Realtime Database receives the auth token
+                        firebaseUser.getIdToken(true)
+                            .addOnCompleteListener { tokenTask ->
+                                if (!tokenTask.isSuccessful) {
+                                    Toast.makeText(
+                                        this,
+                                        "Token error: ${tokenTask.exception?.message}",
+                                        Toast.LENGTH_LONG
+                                    ).show()
+                                    return@addOnCompleteListener
+                                }
+
+                                val now = System.currentTimeMillis()
+                                val user = User(
+                                    uid = firebaseUser.uid,
+                                    name = name,
+                                    email = email,
+                                    bio = "",
+                                    quote = "",
+                                    avatarUrl = "",
+                                    status = "online",
+                                    lastSeen = now,
+                                    fcmToken = ""
+                                )
+
+                                database.reference.child("users").child(firebaseUser.uid)
+                                    .setValue(user)
+                                    .addOnSuccessListener {
+                                        Toast.makeText(this, "Registration successful", Toast.LENGTH_SHORT).show()
+                                        startActivity(Intent(this, UsersActivity::class.java))
+                                        finish()
+                                    }
+                                    .addOnFailureListener { e ->
+                                        // If DB write fails, don't break Auth account:
+                                        // Auth user is already created. Log and still proceed.
+                                        Toast.makeText(
+                                            this,
+                                            "Account created, but profile save failed: ${e.message}",
+                                            Toast.LENGTH_LONG
+                                        ).show()
+                                        startActivity(Intent(this, UsersActivity::class.java))
+                                        finish()
+                                    }
+                            }
                     } else {
-                        Toast.makeText(this, "Registration failed: ${task.exception?.message}", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(
+                            this,
+                            "Registration failed: ${task.exception?.message}",
+                            Toast.LENGTH_SHORT
+                        ).show()
                     }
                 }
         }

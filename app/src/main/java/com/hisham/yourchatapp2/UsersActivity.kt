@@ -25,6 +25,36 @@ class UsersActivity : BaseActivity() {
     private lateinit var database: DatabaseReference
     private var currentUserUid: String = ""
 
+    // Store listener so we can remove it on stop/destroy
+    private val usersListener = object : ValueEventListener {
+        override fun onDataChange(snapshot: DataSnapshot) {
+            val newUsers = mutableListOf<User>()
+            for (userSnapshot in snapshot.children) {
+                val user = userSnapshot.getValue(User::class.java)
+                if (user != null) {
+                    val uidFromKey = userSnapshot.key ?: ""
+                    val fixedUser = user.copy(uid = uidFromKey)
+                    if (fixedUser.uid != currentUserUid) newUsers.add(fixedUser)
+                }
+            }
+            userAdapter.updateUsers(newUsers)
+            if (newUsers.isEmpty()) {
+                recyclerView.visibility = View.GONE
+                tvEmptyState.visibility = View.VISIBLE
+            } else {
+                recyclerView.visibility = View.VISIBLE
+                tvEmptyState.visibility = View.GONE
+            }
+        }
+
+        override fun onCancelled(error: DatabaseError) {
+            // Avoid showing permission errors when we're logging out
+            if (auth.currentUser != null) {
+                Toast.makeText(this@UsersActivity, "Failed: ${error.message}", Toast.LENGTH_LONG).show()
+            }
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_users)
@@ -35,7 +65,26 @@ class UsersActivity : BaseActivity() {
         initViews()
         initFirebase()
         applyToolbarColor()
-        loadUsers()
+    }
+
+    override fun onStart() {
+        super.onStart()
+
+        // Guard: if not logged in, bounce to Login
+        if (auth.currentUser == null) {
+            startActivity(Intent(this, LoginActivity::class.java))
+            finish()
+            return
+        }
+
+        currentUserUid = auth.currentUser?.uid ?: ""
+        database.child("users").addValueEventListener(usersListener)
+    }
+
+    override fun onStop() {
+        super.onStop()
+        // Remove listener before possible logout, so no PERMISSION_DENIED fires
+        database.child("users").removeEventListener(usersListener)
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
@@ -46,6 +95,10 @@ class UsersActivity : BaseActivity() {
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         return when (item.itemId) {
             R.id.action_profile -> { openMyProfile(); true }
+            R.id.action_settings -> {
+                startActivity(Intent(this, SettingsActivity::class.java))
+                true
+            }
             R.id.action_laws -> { startActivity(Intent(this, LawsActivity::class.java)); true }
             R.id.action_logout -> { logout(); true }
             else -> super.onOptionsItemSelected(item)
@@ -72,7 +125,21 @@ class UsersActivity : BaseActivity() {
     }
 
     private fun logout() {
+        // Remove listener BEFORE signOut, to prevent Permission denied callback
+        database.child("users").removeEventListener(usersListener)
+        // Go offline under this user while still authenticated
+        val uid = auth.currentUser?.uid
+        if (uid != null) {
+            database.child("users").child(uid).updateChildren(
+                mapOf(
+                    "status" to "offline",
+                    "lastSeen" to System.currentTimeMillis()
+                )
+            )
+        }
+
         auth.signOut()
+
         val intent = Intent(this, LoginActivity::class.java)
         intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
         startActivity(intent)
@@ -110,33 +177,6 @@ class UsersActivity : BaseActivity() {
         } else {
             androidx.appcompat.R.style.ThemeOverlay_AppCompat_Light
         }
-    }
-
-    private fun loadUsers() {
-        database.child("users").addValueEventListener(object : ValueEventListener {
-            override fun onDataChange(snapshot: DataSnapshot) {
-                val newUsers = mutableListOf<User>()
-                for (userSnapshot in snapshot.children) {
-                    val user = userSnapshot.getValue(User::class.java)
-                    if (user != null) {
-                        val uidFromKey = userSnapshot.key ?: ""
-                        val fixedUser = user.copy(uid = uidFromKey)
-                        if (fixedUser.uid != currentUserUid) newUsers.add(fixedUser)
-                    }
-                }
-                userAdapter.updateUsers(newUsers)
-                if (newUsers.isEmpty()) {
-                    recyclerView.visibility = View.GONE
-                    tvEmptyState.visibility = View.VISIBLE
-                } else {
-                    recyclerView.visibility = View.VISIBLE
-                    tvEmptyState.visibility = View.GONE
-                }
-            }
-            override fun onCancelled(error: DatabaseError) {
-                Toast.makeText(this@UsersActivity, "Failed: ${error.message}", Toast.LENGTH_LONG).show()
-            }
-        })
     }
 
     private fun openChat(user: User) {

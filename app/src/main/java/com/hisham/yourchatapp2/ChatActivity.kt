@@ -1,6 +1,7 @@
 package com.hisham.yourchatapp2
 
 import android.Manifest
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Color
 import android.media.MediaRecorder
@@ -33,6 +34,7 @@ import okhttp3.RequestBody.Companion.toRequestBody
 import org.json.JSONObject
 import java.io.File
 import java.io.IOException
+import java.util.concurrent.TimeUnit
 
 @Suppress("DEPRECATION", "SpellCheckingInspection")
 class ChatActivity : BaseActivity() {
@@ -63,6 +65,19 @@ class ChatActivity : BaseActivity() {
     private var audioFile: File? = null
     private var isRecording = false
 
+    // Listeners kept for proper removal in onStop
+    private var messagesListener: ChildEventListener? = null
+    private var statusListener: ValueEventListener? = null
+
+    // Shared client with longer timeouts for large media uploads
+    private val uploadClient: OkHttpClient by lazy {
+        OkHttpClient.Builder()
+            .connectTimeout(60, TimeUnit.SECONDS)
+            .writeTimeout(180, TimeUnit.SECONDS)
+            .readTimeout(180, TimeUnit.SECONDS)
+            .build()
+    }
+
     private val pickImage = registerForActivityResult(
         ActivityResultContracts.PickVisualMedia()
     ) { uri: Uri? -> if (uri != null) uploadAndSendImage(uri) }
@@ -78,13 +93,47 @@ class ChatActivity : BaseActivity() {
         initViews()
         initFirebase()
         getIntentData()
+
+        // Guard: if session expired, go back to the login screen
+        if (auth.currentUser == null) {
+            startActivity(Intent(this, LoginActivity::class.java))
+            finish()
+            return
+        }
+
         setupChatRoom()
         setupRecyclerView()
-        listenForMessages()
         setupSendButton()
         setupGalleryButton()
         setupVideoButton()
         setupMicButton()
+
+        ActiveChatTracker.currentChatId = chatRoomId
+    }
+
+    override fun onStart() {
+        super.onStart()
+        if (auth.currentUser == null) return
+
+        listenForMessages()
+        listenForStatus()
+    }
+
+    override fun onStop() {
+        super.onStop()
+        removeListeners()
+        ActiveChatTracker.currentChatId = null
+    }
+
+    private fun removeListeners() {
+        messagesListener?.let {
+            database.child("messages").child(chatRoomId).removeEventListener(it)
+        }
+        statusListener?.let {
+            database.child("users").child(otherUid).removeEventListener(it)
+        }
+        messagesListener = null
+        statusListener = null
     }
 
     private fun initViews() {
@@ -108,7 +157,9 @@ class ChatActivity : BaseActivity() {
 
     private fun initFirebase() {
         auth = FirebaseAuth.getInstance()
-        database = FirebaseDatabase.getInstance().reference
+        database = FirebaseDatabase.getInstance(
+            "https://yourchatapp-6ea16-default-rtdb.europe-west1.firebasedatabase.app"
+        ).reference
         currentUserId = auth.currentUser?.uid ?: ""
     }
 
@@ -140,59 +191,80 @@ class ChatActivity : BaseActivity() {
         rvMessages.adapter = messageAdapter
     }
 
-    private fun listenForMessages() {
-        database.child("messages").child(chatRoomId)
-            .addChildEventListener(object : ChildEventListener {
-                override fun onChildAdded(snapshot: DataSnapshot, previousChildName: String?) {
-                    val message = snapshot.getValue(Message::class.java)
-                    if (message != null) {
-                        message.key = snapshot.key ?: ""
-                        messages.add(message)
-                        messageKeys.add(snapshot.key ?: "")
-                        messageAdapter.notifyItemInserted(messages.size - 1)
-                        rvMessages.scrollToPosition(messages.size - 1)
+    private fun listenForStatus() {
+        statusListener = object : ValueEventListener {
+            override fun onDataChange(snapshot: DataSnapshot) {
+                val status = snapshot.child("status").getValue(String::class.java)
+                val lastSeen = snapshot.child("lastSeen").getValue(Long::class.java)
+                supportActionBar?.subtitle = StatusFormatter.format(status, lastSeen)
+            }
 
-                        if (message.isPinned) {
-                            pinnedMessageKey = message.key
-                            tvPinnedBanner.visibility = View.VISIBLE
-                            val preview = message.text.ifEmpty { getString(R.string.pinned_banner_media) }
-                            tvPinnedBanner.text = getString(R.string.pinned_banner_format, preview)
-                        }
+            override fun onCancelled(error: DatabaseError) {
+                // ignore
+            }
+        }
+        database.child("users").child(otherUid).addValueEventListener(statusListener!!)
+    }
+
+    private fun listenForMessages() {
+        messagesListener = object : ChildEventListener {
+            override fun onChildAdded(snapshot: DataSnapshot, previousChildName: String?) {
+                val message = snapshot.getValue(Message::class.java)
+                if (message != null) {
+                    message.key = snapshot.key ?: ""
+                    messages.add(message)
+                    messageKeys.add(snapshot.key ?: "")
+                    messageAdapter.notifyItemInserted(messages.size - 1)
+                    rvMessages.scrollToPosition(messages.size - 1)
+
+                    if (message.isPinned) {
+                        pinnedMessageKey = message.key
+                        tvPinnedBanner.visibility = View.VISIBLE
+                        val preview = message.text.ifEmpty { getString(R.string.pinned_banner_media) }
+                        tvPinnedBanner.text = getString(R.string.pinned_banner_format, preview)
                     }
                 }
-                override fun onChildChanged(snapshot: DataSnapshot, previousChildName: String?) {
-                    val updated = snapshot.getValue(Message::class.java) ?: return
-                    val key = snapshot.key ?: return
-                    val idx = messageKeys.indexOf(key)
-                    if (idx >= 0) {
-                        messages[idx] = updated
-                        messageAdapter.notifyItemChanged(idx)
-                        if (updated.isPinned) {
-                            pinnedMessageKey = key
-                            tvPinnedBanner.visibility = View.VISIBLE
-                            val preview = updated.text.ifEmpty { getString(R.string.pinned_banner_media) }
-                            tvPinnedBanner.text = getString(R.string.pinned_banner_format, preview)
-                        }
+            }
+
+            override fun onChildChanged(snapshot: DataSnapshot, previousChildName: String?) {
+                val updated = snapshot.getValue(Message::class.java) ?: return
+                val key = snapshot.key ?: return
+                val idx = messageKeys.indexOf(key)
+                if (idx >= 0) {
+                    messages[idx] = updated
+                    messageAdapter.notifyItemChanged(idx)
+                    if (updated.isPinned) {
+                        pinnedMessageKey = key
+                        tvPinnedBanner.visibility = View.VISIBLE
+                        val preview = updated.text.ifEmpty { getString(R.string.pinned_banner_media) }
+                        tvPinnedBanner.text = getString(R.string.pinned_banner_format, preview)
                     }
                 }
-                override fun onChildRemoved(snapshot: DataSnapshot) {
-                    val removedKey = snapshot.key ?: return
-                    val idx = messageKeys.indexOf(removedKey)
-                    if (idx >= 0) {
-                        messageKeys.removeAt(idx)
-                        messages.removeAt(idx)
-                        messageAdapter.notifyItemRemoved(idx)
-                    }
-                    if (removedKey == pinnedMessageKey) {
-                        pinnedMessageKey = null
-                        tvPinnedBanner.visibility = View.GONE
-                    }
+            }
+
+            override fun onChildRemoved(snapshot: DataSnapshot) {
+                val removedKey = snapshot.key ?: return
+                val idx = messageKeys.indexOf(removedKey)
+                if (idx >= 0) {
+                    messageKeys.removeAt(idx)
+                    messages.removeAt(idx)
+                    messageAdapter.notifyItemRemoved(idx)
                 }
-                override fun onChildMoved(snapshot: DataSnapshot, previousChildName: String?) {}
-                override fun onCancelled(error: DatabaseError) {
+                if (removedKey == pinnedMessageKey) {
+                    pinnedMessageKey = null
+                    tvPinnedBanner.visibility = View.GONE
+                }
+            }
+
+            override fun onChildMoved(snapshot: DataSnapshot, previousChildName: String?) {}
+
+            override fun onCancelled(error: DatabaseError) {
+                if (auth.currentUser != null) {
                     Toast.makeText(this@ChatActivity, R.string.failed_load_messages, Toast.LENGTH_SHORT).show()
                 }
-            })
+            }
+        }
+        database.child("messages").child(chatRoomId).addChildEventListener(messagesListener!!)
     }
 
     private fun setupSendButton() {
@@ -295,6 +367,7 @@ class ChatActivity : BaseActivity() {
                 }
                 database.child("messages").child(chatRoomId).child(key).child("isPinned").setValue(true)
             }
+
             override fun onCancelled(error: DatabaseError) {
                 Toast.makeText(this@ChatActivity, error.message, Toast.LENGTH_SHORT).show()
             }
@@ -352,13 +425,14 @@ class ChatActivity : BaseActivity() {
             .url("https://api.cloudinary.com/v1_1/$cloudName/image/upload")
             .post(requestBody)
             .build()
-        OkHttpClient().newCall(request).enqueue(object : Callback {
+        uploadClient.newCall(request).enqueue(object : Callback {
             override fun onFailure(call: Call, e: IOException) {
                 e.printStackTrace()
                 runOnUiThread {
                     Toast.makeText(this@ChatActivity, getString(R.string.upload_failed) + ": ${e.message}", Toast.LENGTH_LONG).show()
                 }
             }
+
             override fun onResponse(call: Call, response: Response) {
                 val body = response.body?.string() ?: ""
                 val json = try { JSONObject(body) } catch (e: Exception) { e.printStackTrace(); JSONObject() }
@@ -402,13 +476,14 @@ class ChatActivity : BaseActivity() {
             .url("https://api.cloudinary.com/v1_1/$cloudName/video/upload")
             .post(requestBody)
             .build()
-        OkHttpClient().newCall(request).enqueue(object : Callback {
+        uploadClient.newCall(request).enqueue(object : Callback {
             override fun onFailure(call: Call, e: IOException) {
                 e.printStackTrace()
                 runOnUiThread {
                     Toast.makeText(this@ChatActivity, getString(R.string.video_upload_failed) + ": ${e.message}", Toast.LENGTH_LONG).show()
                 }
             }
+
             override fun onResponse(call: Call, response: Response) {
                 val body = response.body?.string() ?: ""
                 val json = try { JSONObject(body) } catch (e: Exception) { e.printStackTrace(); JSONObject() }
@@ -451,13 +526,14 @@ class ChatActivity : BaseActivity() {
             .url("https://api.cloudinary.com/v1_1/$cloudName/video/upload")
             .post(requestBody)
             .build()
-        OkHttpClient().newCall(request).enqueue(object : Callback {
+        uploadClient.newCall(request).enqueue(object : Callback {
             override fun onFailure(call: Call, e: IOException) {
                 e.printStackTrace()
                 runOnUiThread {
                     Toast.makeText(this@ChatActivity, getString(R.string.audio_upload_failed) + ": ${e.message}", Toast.LENGTH_LONG).show()
                 }
             }
+
             override fun onResponse(call: Call, response: Response) {
                 val body = response.body?.string() ?: ""
                 val json = try { JSONObject(body) } catch (e: Exception) { e.printStackTrace(); JSONObject() }

@@ -11,6 +11,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.animation.AccelerateDecelerateInterpolator
 import android.widget.Button
+import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ScrollView
@@ -25,7 +26,8 @@ class SanctumDoorActivity : BaseActivity() {
 
     private lateinit var btnSanctum: Button
     private lateinit var btnParchment: Button
-    private lateinit var ivIcon: ImageView
+    private lateinit var ivIconBg: ImageView
+    private lateinit var ivIconCrown: ImageView
     private lateinit var auth: FirebaseAuth
     private var isProcessing = false
 
@@ -50,13 +52,34 @@ class SanctumDoorActivity : BaseActivity() {
         topSpacer.layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f)
         mainLayout.addView(topSpacer)
 
-        ivIcon = ImageView(this)
+        // ---- Icon: background + rotating crown ----
+        val iconContainer = FrameLayout(this)
         val iconParams = LinearLayout.LayoutParams(dp(120), dp(120))
         iconParams.gravity = Gravity.CENTER_HORIZONTAL
         iconParams.bottomMargin = dp(32)
-        ivIcon.layoutParams = iconParams
-        ivIcon.setImageResource(R.mipmap.ic_launcher)
-        mainLayout.addView(ivIcon)
+        iconContainer.layoutParams = iconParams
+
+        ivIconBg = ImageView(this)
+        ivIconBg.layoutParams = FrameLayout.LayoutParams(
+            FrameLayout.LayoutParams.MATCH_PARENT,
+            FrameLayout.LayoutParams.MATCH_PARENT
+        )
+        // Use the background-only image
+        ivIconBg.setImageResource(R.drawable.ic_sanctum_bg)
+        ivIconBg.contentDescription = "Sanctum background"
+
+        ivIconCrown = ImageView(this)
+        val crownSize = dp(88) // size of crown relative to 120dp background
+        val crownParams = FrameLayout.LayoutParams(crownSize, crownSize)
+        crownParams.gravity = Gravity.CENTER
+        ivIconCrown.layoutParams = crownParams
+        // Use the crown-only image
+        ivIconCrown.setImageResource(R.drawable.ic_sanctum_crown)
+        ivIconCrown.contentDescription = "Sanctum crown"
+
+        iconContainer.addView(ivIconBg)
+        iconContainer.addView(ivIconCrown)
+        mainLayout.addView(iconContainer)
 
         val tvTitle = TextView(this)
         tvTitle.setText(R.string.sanctum_title)
@@ -162,7 +185,7 @@ class SanctumDoorActivity : BaseActivity() {
     override fun onResume() {
         super.onResume()
         isProcessing = false
-        ivIcon.rotation = 0f
+        ivIconCrown.rotation = 0f
     }
 
     private fun setupListeners() {
@@ -174,11 +197,14 @@ class SanctumDoorActivity : BaseActivity() {
         if (isProcessing) return
         isProcessing = true
         saveTheme(theme)
-        ivIcon.animate()
+
+        // Rotate ONLY the crown
+        ivIconCrown.animate()
             .rotation(360f)
             .setDuration(500)
             .setInterpolator(AccelerateDecelerateInterpolator())
             .start()
+
         Handler(Looper.getMainLooper()).postDelayed({ navigateToNext() }, 500)
     }
 

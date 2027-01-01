@@ -37,12 +37,20 @@ class UserAdapter(
     class UserViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         private val nameText: TextView = itemView.findViewById(R.id.userName)
         private val emailText: TextView = itemView.findViewById(R.id.userEmail)
-        @Suppress("unused")
+        private val statusText: TextView = itemView.findViewById(R.id.tvStatus)
         private val avatar: CircleImageView = itemView.findViewById(R.id.userAvatar)
 
         fun bind(user: User) {
             nameText.text = user.name
             emailText.text = user.email
+
+            val status = StatusFormatter.format(user.status, user.lastSeen)
+            statusText.text = status
+            statusText.setTextColor(
+                if (user.status == "online") 0xFF4CAF50.toInt() else 0xFF9E9E9E.toInt()
+            )
+
+            AvatarLoader.load(avatar, user.avatarUrl)
         }
     }
 
